@@ -14000,7 +14000,7 @@ type GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AgentCustomAttrsSchemaRes
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -14009,7 +14009,7 @@ func (r GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPostResponse) GetJSON2
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPostResponse) GetJSON422() *HTTPValidationError {
+func (r GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPostResponse) GetJSON422() *GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody {
 	return r.JSON422
 }
 
@@ -14048,7 +14048,7 @@ type GenaiSpansExistsAgentsSpansExistsPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AgentSpansExistsRes
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -14057,7 +14057,7 @@ func (r GenaiSpansExistsAgentsSpansExistsPostResponse) GetJSON200() *AgentSpansE
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GenaiSpansExistsAgentsSpansExistsPostResponse) GetJSON422() *HTTPValidationError {
+func (r GenaiSpansExistsAgentsSpansExistsPostResponse) GetJSON422() *GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody {
 	return r.JSON422
 }
 
@@ -14096,7 +14096,7 @@ type GenaiSpansQueryAgentsSpansQueryPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AgentSpansQueryRes
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -14105,7 +14105,7 @@ func (r GenaiSpansQueryAgentsSpansQueryPostResponse) GetJSON200() *AgentSpansQue
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GenaiSpansQueryAgentsSpansQueryPostResponse) GetJSON422() *HTTPValidationError {
+func (r GenaiSpansQueryAgentsSpansQueryPostResponse) GetJSON422() *GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody {
 	return r.JSON422
 }
 
@@ -14144,7 +14144,7 @@ type GenaiSpansStatsAgentsSpansStatsPostResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *AgentSpanStatsRes
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	JSON422 *GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -14153,7 +14153,7 @@ func (r GenaiSpansStatsAgentsSpansStatsPostResponse) GetJSON200() *AgentSpanStat
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GenaiSpansStatsAgentsSpansStatsPostResponse) GetJSON422() *HTTPValidationError {
+func (r GenaiSpansStatsAgentsSpansStatsPostResponse) GetJSON422() *GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody {
 	return r.JSON422
 }
 
@@ -23186,7 +23186,7 @@ func ParseGenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPostResponse(rsp *ht
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -23219,7 +23219,7 @@ func ParseGenaiSpansExistsAgentsSpansExistsPostResponse(rsp *http.Response) (*Ge
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -23252,7 +23252,7 @@ func ParseGenaiSpansQueryAgentsSpansQueryPostResponse(rsp *http.Response) (*Gena
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -23285,7 +23285,7 @@ func ParseGenaiSpansStatsAgentsSpansStatsPostResponse(rsp *http.Response) (*Gena
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+		var dest GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -6243,6 +6243,46 @@ type ValidationError_Loc_Item struct {
 	union json.RawMessage
 }
 
+// GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1 defines parameters for GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost.
+type GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1 struct {
+	Reason string `json:"reason"`
+}
+
+// GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody defines parameters for GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost.
+type GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1 defines parameters for GenaiSpansExistsAgentsSpansExistsPost.
+type GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1 struct {
+	Reason string `json:"reason"`
+}
+
+// GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody defines parameters for GenaiSpansExistsAgentsSpansExistsPost.
+type GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1 defines parameters for GenaiSpansQueryAgentsSpansQueryPost.
+type GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1 struct {
+	Reason string `json:"reason"`
+}
+
+// GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody defines parameters for GenaiSpansQueryAgentsSpansQueryPost.
+type GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1 defines parameters for GenaiSpansStatsAgentsSpansStatsPost.
+type GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1 struct {
+	Reason string `json:"reason"`
+}
+
+// GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody defines parameters for GenaiSpansStatsAgentsSpansStatsPost.
+type GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody struct {
+	union json.RawMessage
+}
+
 // AliasesListAliasesGetParams defines parameters for AliasesListAliasesGet.
 type AliasesListAliasesGetParams struct {
 	ProjectId string `form:"project_id" json:"project_id"`
@@ -11071,6 +11111,254 @@ func (t ValidationError_Loc_Item) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ValidationError_Loc_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsHTTPValidationError returns the union data inside the GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody as a HTTPValidationError
+func (t GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody) AsHTTPValidationError() (HTTPValidationError, error) {
+	var body HTTPValidationError
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHTTPValidationError overwrites any union data inside the GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody as the provided HTTPValidationError
+func (t *GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody) FromHTTPValidationError(v HTTPValidationError) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHTTPValidationError performs a merge with any union data inside the GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody, using the provided HTTPValidationError
+func (t *GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody) MergeHTTPValidationError(v HTTPValidationError) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1 returns the union data inside the GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody as a GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1
+func (t GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody) AsGenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1() (GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1, error) {
+	var body GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1 overwrites any union data inside the GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody as the provided GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1
+func (t *GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody) FromGenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1(v GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1 performs a merge with any union data inside the GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody, using the provided GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1
+func (t *GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody) MergeGenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1(v GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsHTTPValidationError returns the union data inside the GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody as a HTTPValidationError
+func (t GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody) AsHTTPValidationError() (HTTPValidationError, error) {
+	var body HTTPValidationError
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHTTPValidationError overwrites any union data inside the GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody as the provided HTTPValidationError
+func (t *GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody) FromHTTPValidationError(v HTTPValidationError) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHTTPValidationError performs a merge with any union data inside the GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody, using the provided HTTPValidationError
+func (t *GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody) MergeHTTPValidationError(v HTTPValidationError) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1 returns the union data inside the GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody as a GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1
+func (t GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody) AsGenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1() (GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1, error) {
+	var body GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1 overwrites any union data inside the GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody as the provided GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1
+func (t *GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody) FromGenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1(v GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1 performs a merge with any union data inside the GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody, using the provided GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1
+func (t *GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody) MergeGenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1(v GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsHTTPValidationError returns the union data inside the GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody as a HTTPValidationError
+func (t GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody) AsHTTPValidationError() (HTTPValidationError, error) {
+	var body HTTPValidationError
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHTTPValidationError overwrites any union data inside the GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody as the provided HTTPValidationError
+func (t *GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody) FromHTTPValidationError(v HTTPValidationError) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHTTPValidationError performs a merge with any union data inside the GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody, using the provided HTTPValidationError
+func (t *GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody) MergeHTTPValidationError(v HTTPValidationError) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1 returns the union data inside the GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody as a GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1
+func (t GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody) AsGenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1() (GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1, error) {
+	var body GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1 overwrites any union data inside the GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody as the provided GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1
+func (t *GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody) FromGenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1(v GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1 performs a merge with any union data inside the GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody, using the provided GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1
+func (t *GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody) MergeGenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1(v GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsHTTPValidationError returns the union data inside the GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody as a HTTPValidationError
+func (t GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody) AsHTTPValidationError() (HTTPValidationError, error) {
+	var body HTTPValidationError
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHTTPValidationError overwrites any union data inside the GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody as the provided HTTPValidationError
+func (t *GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody) FromHTTPValidationError(v HTTPValidationError) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHTTPValidationError performs a merge with any union data inside the GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody, using the provided HTTPValidationError
+func (t *GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody) MergeHTTPValidationError(v HTTPValidationError) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1 returns the union data inside the GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody as a GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1
+func (t GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody) AsGenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1() (GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1, error) {
+	var body GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1 overwrites any union data inside the GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody as the provided GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1
+func (t *GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody) FromGenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1(v GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1 performs a merge with any union data inside the GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody, using the provided GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1
+func (t *GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody) MergeGenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1(v GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }

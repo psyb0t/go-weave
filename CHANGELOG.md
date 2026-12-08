@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.0, 2026-12-08
+
+- Changed the 422 response type of four genai span endpoints from `HTTPValidationError` to a per-endpoint union type. The 422 response is either `HTTPValidationError` or an object with a `Reason` string (JSON `reason`).
+- Changed the `JSON422` field and the `GetJSON422` method on `GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPostResponse`, `GenaiSpansExistsAgentsSpansExistsPostResponse`, `GenaiSpansQueryAgentsSpansQueryPostResponse` and `GenaiSpansStatsAgentsSpansStatsPostResponse`. They now use `*GenaiCustomAttrsSchemaAgentsSpansCustomAttrsSchemaPost422JSONResponseBody`, `*GenaiSpansExistsAgentsSpansExistsPost422JSONResponseBody`, `*GenaiSpansQueryAgentsSpansQueryPost422JSONResponseBody` and `*GenaiSpansStatsAgentsSpansStatsPost422JSONResponseBody`. Callers that read these fields must call `AsHTTPValidationError()` on the union.
+- Added the matching `...422JSONResponseBody1` types, each with a `Reason` field, for the four endpoints.
+
 ## v0.3.4, 2026-11-24
 
 - Added the `RootOperationName` field (`*string`, JSON `root_operation_name`) to `AgentTraceChatRes`. No existing type or method changed.
