@@ -2418,23 +2418,26 @@ type AgentSpansExistsRes struct {
 // response's `spans` field. When `group_by` is non-empty, returns
 // aggregate group rows in the response's `groups` field.
 type AgentSpansQueryReq struct {
-	CustomAttrColumns  *[]AgentSpanValueRef              `json:"custom_attr_columns,omitempty"`
-	GroupBy            *[]AgentGroupByRef                `json:"group_by,omitempty"`
-	GroupDistributions *[]AgentSpanGroupDistributionSpec `json:"group_distributions,omitempty"`
-	GroupFilters       *[]AgentSpanGroupFilter           `json:"group_filters,omitempty"`
-	IncludeCosts       *bool                             `json:"include_costs,omitempty"`
-	IncludeDetails     *bool                             `json:"include_details,omitempty"`
-	InsightFilters     *[]AgentInsightFilter             `json:"insight_filters,omitempty"`
-	Limit              *int                              `json:"limit,omitempty"`
-	Measures           *[]AgentSpanMeasureSpec           `json:"measures,omitempty"`
-	Offset             *int                              `json:"offset,omitempty"`
-	ProjectId          string                            `json:"project_id"`
-	Query              *Query                            `json:"query,omitempty"`
-	SignalFilters      *AgentSignalFilter                `json:"signal_filters,omitempty"`
-	SortBy             *[]AgentSortBy                    `json:"sort_by,omitempty"`
-	StartedAfter       *time.Time                        `json:"started_after,omitempty"`
-	StartedBefore      *time.Time                        `json:"started_before,omitempty"`
-	TagFilter          *AgentConversationTagFilter       `json:"tag_filter,omitempty"`
+	CustomAttrColumns      *[]AgentSpanValueRef              `json:"custom_attr_columns,omitempty"`
+	GroupBy                *[]AgentGroupByRef                `json:"group_by,omitempty"`
+	GroupDistributions     *[]AgentSpanGroupDistributionSpec `json:"group_distributions,omitempty"`
+	GroupFilters           *[]AgentSpanGroupFilter           `json:"group_filters,omitempty"`
+	IncludeCosts           *bool                             `json:"include_costs,omitempty"`
+	IncludeDetails         *bool                             `json:"include_details,omitempty"`
+	IncludeMessagePreviews *bool                             `json:"include_message_previews,omitempty"`
+	InsightFilters         *[]AgentInsightFilter             `json:"insight_filters,omitempty"`
+	Limit                  *int                              `json:"limit,omitempty"`
+	Measures               *[]AgentSpanMeasureSpec           `json:"measures,omitempty"`
+	Offset                 *int                              `json:"offset,omitempty"`
+	ProjectId              string                            `json:"project_id"`
+	Query                  *Query                            `json:"query,omitempty"`
+	SignalFilters          *AgentSignalFilter                `json:"signal_filters,omitempty"`
+
+	// SortBy Without `group_by`, sorts span rows by a span column such as `started_at`, `ended_at` or `input_tokens`; the default is `started_at` descending. With `group_by`, sorts groups by a group key alias, a measure alias, or an aggregate: `last_seen`, `first_seen`, `span_count`, `invocation_count`, `conversation_count`, `error_count`, `total_duration_ms` or a `total_*_tokens` sum; the default is the first measure, else `last_seen` descending. Span columns such as `started_at` are rejected for grouped queries.
+	SortBy        *[]AgentSortBy              `json:"sort_by,omitempty"`
+	StartedAfter  *time.Time                  `json:"started_after,omitempty"`
+	StartedBefore *time.Time                  `json:"started_before,omitempty"`
+	TagFilter     *AgentConversationTagFilter `json:"tag_filter,omitempty"`
 }
 
 // AgentSpansQueryRes Response from a spans query.
@@ -2467,6 +2470,7 @@ type AgentTraceChatRes struct {
 	Messages                      []AgentChatMessage           `json:"messages"`
 	Provider                      *string                      `json:"provider"`
 	RootOperationName             *string                      `json:"root_operation_name"`
+	RootSpanId                    *string                      `json:"root_span_id"`
 	RootSpanName                  *string                      `json:"root_span_name"`
 	StartedAt                     *time.Time                   `json:"started_at"`
 	StatusCode                    *AgentTraceChatResStatusCode `json:"status_code"`

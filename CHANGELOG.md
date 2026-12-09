@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.1, 2026-12-09
+
+- Added the `IncludeMessagePreviews` field (`*bool`, JSON `include_message_previews`) to `AgentSpansQueryReq`.
+- Added the `RootSpanId` field (`*string`, JSON `root_span_id`) to `AgentTraceChatRes`.
+- Documented the `SortBy` field on `AgentSpansQueryReq`: allowed sort keys differ with and without `group_by`, and span columns are rejected for grouped queries. No existing type or method changed.
+
 ## v0.4.0, 2026-12-08
 
 - Changed the 422 response type of four genai span endpoints from `HTTPValidationError` to a per-endpoint union type. The 422 response is either `HTTPValidationError` or an object with a `Reason` string (JSON `reason`).
