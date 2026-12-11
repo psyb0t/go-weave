@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.2, 2026-12-11
+
+- Added the `Scope` field (`*AgentConversationTagFilterScope`, JSON `scope`) to `AgentConversationTagFilter`. It matches tags on any trace in the conversation or on the queried trace.
+- Added the `AgentConversationTagFilterScope` type with the constants `AgentConversationTagFilterScopeAnyTraceInConversation` and `AgentConversationTagFilterScopeTrace`, and a `Valid` method.
+- Added the `InsightFilterScope` field (`*AgentSpansQueryReqInsightFilterScope`, JSON `insight_filter_scope`) to `AgentSpansQueryReq`. It matches each Insights filter on any trace in the conversation, or all filters on the queried trace.
+- Added the `AgentSpansQueryReqInsightFilterScope` type with the constants `AgentSpansQueryReqInsightFilterScopeAnyTraceInConversation` and `AgentSpansQueryReqInsightFilterScopeTrace`, and a `Valid` method.
+- Reworded the field comments on `AgentConversationTagFilter`. No existing type or method changed.
+- Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12, which fixes the `net/http` vulnerabilities GO-2026-7052, GO-2026-7051 and GO-2026-7049 found by govulncheck.
+- Updated the development image to `golang:1.26.12-trixie`.
+
 ## v0.4.1, 2026-12-09
 
 - Added the `IncludeMessagePreviews` field (`*bool`, JSON `include_message_previews`) to `AgentSpansQueryReq`.

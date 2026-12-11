@@ -183,6 +183,24 @@ func (e AgentConversationSpanFeedbackFeedbackType) Valid() bool {
 	}
 }
 
+// Defines values for AgentConversationTagFilterScope.
+const (
+	AgentConversationTagFilterScopeAnyTraceInConversation AgentConversationTagFilterScope = "any_trace_in_conversation"
+	AgentConversationTagFilterScopeTrace                  AgentConversationTagFilterScope = "trace"
+)
+
+// Valid indicates whether the value is a known member of the AgentConversationTagFilterScope enum.
+func (e AgentConversationTagFilterScope) Valid() bool {
+	switch e {
+	case AgentConversationTagFilterScopeAnyTraceInConversation:
+		return true
+	case AgentConversationTagFilterScopeTrace:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentCustomAttrSchemaItemSource.
 const (
 	AgentCustomAttrSchemaItemSourceCustomAttrsBool   AgentCustomAttrSchemaItemSource = "custom_attrs_bool"
@@ -714,6 +732,24 @@ func (e AgentSpanValueRefSource) Valid() bool {
 	case AgentSpanValueRefSourceDerived:
 		return true
 	case AgentSpanValueRefSourceField:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentSpansQueryReqInsightFilterScope.
+const (
+	AgentSpansQueryReqInsightFilterScopeAnyTraceInConversation AgentSpansQueryReqInsightFilterScope = "any_trace_in_conversation"
+	AgentSpansQueryReqInsightFilterScopeTrace                  AgentSpansQueryReqInsightFilterScope = "trace"
+)
+
+// Valid indicates whether the value is a known member of the AgentSpansQueryReqInsightFilterScope enum.
+func (e AgentSpansQueryReqInsightFilterScope) Valid() bool {
+	switch e {
+	case AgentSpansQueryReqInsightFilterScopeAnyTraceInConversation:
+		return true
+	case AgentSpansQueryReqInsightFilterScopeTrace:
 		return true
 	default:
 		return false
@@ -1864,14 +1900,20 @@ type AgentConversationSpansRes struct {
 	Conversations []AgentConversationSpans `json:"conversations"`
 }
 
-// AgentConversationTagFilter Filter conversations by live tag assignments.
+// AgentConversationTagFilter Filter by live tag assignments on a conversation or trace.
 type AgentConversationTagFilter struct {
-	// Exclude Drop conversations with a live assignment of any listed tag.
+	// Exclude Exclude matches instead of including them.
 	Exclude *bool `json:"exclude,omitempty"`
 
-	// TagIds Include conversations with a live assignment of any listed tag.
+	// Scope Match tags on any trace in the conversation or on the queried trace.
+	Scope *AgentConversationTagFilterScope `json:"scope,omitempty"`
+
+	// TagIds Match live assignments of any listed tag.
 	TagIds []openapi_types.UUID `json:"tag_ids"`
 }
+
+// AgentConversationTagFilterScope Match tags on any trace in the conversation or on the queried trace.
+type AgentConversationTagFilterScope string
 
 // AgentCustomAttrSchemaItem One custom attribute key/type observed in the matching spans.
 type AgentCustomAttrSchemaItem struct {
@@ -2425,13 +2467,16 @@ type AgentSpansQueryReq struct {
 	IncludeCosts           *bool                             `json:"include_costs,omitempty"`
 	IncludeDetails         *bool                             `json:"include_details,omitempty"`
 	IncludeMessagePreviews *bool                             `json:"include_message_previews,omitempty"`
-	InsightFilters         *[]AgentInsightFilter             `json:"insight_filters,omitempty"`
-	Limit                  *int                              `json:"limit,omitempty"`
-	Measures               *[]AgentSpanMeasureSpec           `json:"measures,omitempty"`
-	Offset                 *int                              `json:"offset,omitempty"`
-	ProjectId              string                            `json:"project_id"`
-	Query                  *Query                            `json:"query,omitempty"`
-	SignalFilters          *AgentSignalFilter                `json:"signal_filters,omitempty"`
+
+	// InsightFilterScope Match each Insights filter on any trace in the conversation or all filters on the queried trace. At trace scope, failures match the turns they are attributed to.
+	InsightFilterScope *AgentSpansQueryReqInsightFilterScope `json:"insight_filter_scope,omitempty"`
+	InsightFilters     *[]AgentInsightFilter                 `json:"insight_filters,omitempty"`
+	Limit              *int                                  `json:"limit,omitempty"`
+	Measures           *[]AgentSpanMeasureSpec               `json:"measures,omitempty"`
+	Offset             *int                                  `json:"offset,omitempty"`
+	ProjectId          string                                `json:"project_id"`
+	Query              *Query                                `json:"query,omitempty"`
+	SignalFilters      *AgentSignalFilter                    `json:"signal_filters,omitempty"`
 
 	// SortBy Without `group_by`, sorts span rows by a span column such as `started_at`, `ended_at` or `input_tokens`; the default is `started_at` descending. With `group_by`, sorts groups by a group key alias, a measure alias, or an aggregate: `last_seen`, `first_seen`, `span_count`, `invocation_count`, `conversation_count`, `error_count`, `total_duration_ms` or a `total_*_tokens` sum; the default is the first measure, else `last_seen` descending. Span columns such as `started_at` are rejected for grouped queries.
 	SortBy        *[]AgentSortBy              `json:"sort_by,omitempty"`
@@ -2439,6 +2484,9 @@ type AgentSpansQueryReq struct {
 	StartedBefore *time.Time                  `json:"started_before,omitempty"`
 	TagFilter     *AgentConversationTagFilter `json:"tag_filter,omitempty"`
 }
+
+// AgentSpansQueryReqInsightFilterScope Match each Insights filter on any trace in the conversation or all filters on the queried trace. At trace scope, failures match the turns they are attributed to.
+type AgentSpansQueryReqInsightFilterScope string
 
 // AgentSpansQueryRes Response from a spans query.
 //
