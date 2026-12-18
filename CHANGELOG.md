@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.3, 2026-12-18
+
+- Added a doc comment to the `Key` field of `AgentGroupByRef`. It lists the span columns allowed when `source` is `field` or `column`, and says `custom_attrs_*` sources accept any user-defined key. No existing type or method changed.
+
 ## v0.4.2, 2026-12-11
 
 - Added the `Scope` field (`*AgentConversationTagFilterScope`, JSON `scope`) to `AgentConversationTagFilter`. It matches tags on any trace in the conversation or on the queried trace.
