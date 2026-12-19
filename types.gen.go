@@ -4860,6 +4860,7 @@ type LLMModelDetails struct {
 	DownloadsHuggingFace             int                                `json:"downloadsHuggingFace"`
 	FeatureJsonMode                  bool                               `json:"featureJsonMode"`
 	FeatureLoRA                      bool                               `json:"featureLoRA"`
+	FeatureParallelToolCalling       *bool                              `json:"featureParallelToolCalling,omitempty"`
 	FeatureReasoning                 bool                               `json:"featureReasoning"`
 	FeatureStructuredOutput          bool                               `json:"featureStructuredOutput"`
 	FeatureToolCalling               bool                               `json:"featureToolCalling"`
