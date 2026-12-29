@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.5, 2026-12-29
+
+- Added the `UserEmail` and `UserId` fields (`*string`, JSON `user_email` and `user_id`) to `AgentSpanSchema`.
+- Updated the `Key` field comment on `AgentGroupByRef`: `user_email` and `user_id` are now listed as allowed span columns. No existing type or method changed.
+
 ## v0.4.4, 2026-12-19
 
 - Added the `FeatureParallelToolCalling` field (`*bool`, JSON `featureParallelToolCalling`) to `LLMModelDetails`. No existing type or method changed.
